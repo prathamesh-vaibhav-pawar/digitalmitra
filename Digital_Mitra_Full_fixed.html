@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Mitra - Complete Senior Smartphone & Digital Safety Academy</title>
+<style>
+  :root {
+    --primary: #0b4f8a;
+    --primary-dark: #073660;
+    --primary-light: #e8f2fc;
+    --accent: #e65100;
+    --accent-hover: #bf360c;
+    --success: #1b5e20;
+    --success-bg: #e8f5e9;
+    --danger: #b71c1c;
+    --danger-bg: #ffebee;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 19px;
+    line-height: 1.65;
+  }
+  body.large-text {
+    font-size: 23px;
+  }
+  body.high-contrast {
+    --bg: #000000;
+    --card: #111111;
+    --text: #ffffff;
+    --muted: #e2e8f0;
+    --primary: #ffd600;
+    --primary-dark: #ffab00;
+    --primary-light: #1e1e1e;
+    --accent: #00e5ff;
+    --border: #ffd600;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #ffffff;
+    padding: 24px 16px;
+    text-align: center;
+    border-bottom: 5px solid var(--accent);
+  }
+  body.high-contrast header {
+    background: #111111;
+    color: #ffd600;
+  }
+  header h1 {
+    font-size: 2.1em;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    font-size: 1.05em;
+    opacity: 0.95;
+  }
+  .badge-strip {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-top: 10px;
+    font-size: 0.9em;
+    font-weight: 600;
+  }
+  .toolbar {
+    background-color: var(--card);
+    border-bottom: 2px solid var(--border);
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .btn {
+    padding: 11px 16px;
+    font-size: 0.95em;
+    font-weight: 700;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: var(--card);
+    color: var(--primary);
+    transition: all 0.2s;
+    min-height: 48px;
+  }
+  .btn.active, .btn:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+  body.high-contrast .btn.active, body.high-contrast .btn:hover {
+    color: #000000;
+  }
+  .btn-speak {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    width: 100%;
+    margin-top: 14px;
+    font-size: 1.05em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  body.high-contrast .btn-speak {
+    color: #000000;
+  }
+  .btn-speak:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .btn-stop {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+  }
+  .container {
+    max-width: 980px;
+    margin: 20px auto;
+    padding: 0 14px 60px;
+  }
+  .status-bar {
+    background-color: var(--card);
+    border: 2px solid var(--border);
+    border-left: 8px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-pill {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: 1px solid var(--primary);
+  }
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .section {
+    display: none;
+  }
+  .section.active {
+    display: block;
+  }
+  .card {
+    background-color: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 10px;
+  }
+  .card h2 {
+    color: var(--primary);
+    font-size: 1.35em;
+  }
+  .tag {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    font-weight: 700;
+  }
+  .step-list {
+    margin: 12px 0 14px 24px;
+  }
+  .step-list li {
+    margin-bottom: 10px;
+  }
+  .pro-tip {
+    background-color: var(--primary-light);
+    border-left: 5px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 0.95em;
+  }
+  .sim-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .sim-box {
+    border: 3px solid var(--primary);
+    border-radius: 22px;
+    max-width: 440px;
+    margin: 16px auto;
+    padding: 22px;
+    background-color: var(--primary-light);
+    text-align: center;
+  }
+  .sim-input {
+    width: 100%;
+    padding: 13px;
+    font-size: 1.05em;
+    margin: 8px 0 14px;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    background-color: var(--card);
+    color: var(--text);
+  }
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    font-size: 1em;
+    font-weight: 600;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background-color: var(--card);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .quiz-option:hover {
+    border-color: var(--primary);
+    background-color: var(--primary-light);
+  }
+  .feedback {
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-top: 14px;
+  }
+  .feedback.correct {
+    background-color: var(--success-bg);
+    color: var(--success);
+    border: 2px solid var(--success);
+  }
+  .feedback.wrong {
+    background-color: var(--danger-bg);
+    color: var(--danger);
+    border: 2px solid var(--danger);
+  }
+  .safety-alert {
+    background-color: #fff8e1;
+    color: #5d4037;
+    border-left: 6px solid var(--accent);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  body.high-contrast .safety-alert {
+    background-color: #222222;
+    color: #ffffff;
+  }
+  .sos-card {
+    border: 3px solid var(--danger);
+    background-color: var(--danger-bg);
+    color: #1a1a1a;
+  }
+  body.high-contrast .sos-card {
+    background-color: #2b0000;
+    color: #ffffff;
+  }
+  .cert-box {
+    border: 4px double var(--primary);
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    background: var(--card);
+    margin-top: 16px;
+  }
+  .dict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .dict-item {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--bg);
+  }
+  footer {
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--muted);
+    border-top: 2px solid var(--border);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="app-title">Digital Mitra (डिजिटल मित्र)</h1>
+  <p id="app-subtitle">Complete Interactive Smartphone, UPI Payment &amp; Cyber Safety Companion for Seniors</p>
+  <div class="badge-strip" id="app-badge">6 Full Lessons • 2 Interactive Simulators • 6-Question Quiz • Voice Audio &amp; Commands</div>
+</header>
+
+<div class="toolbar">
+  <button class="btn active" onclick="setLanguage('en')" id="lang-en">English</button>
+  <button class="btn" onclick="setLanguage('hi')" id="lang-hi">हिंदी (Hindi)</button>
+  <button class="btn" onclick="setLanguage('mr')" id="lang-mr">मराठी (Marathi)</button>
+  <button class="btn" onclick="toggleTextSize()" id="btn-text-size">A+ Larger Text</button>
+  <button class="btn" onclick="toggleContrast()" id="btn-contrast">High Contrast</button>
+  <button class="btn" onclick="startVoiceCommand()" id="btn-voice-cmd">🎤 Voice Command</button>
+  <button class="btn btn-stop" onclick="stopSpeech()" id="btn-stop-audio">⏹ Stop Audio</button>
+</div>
+
+<div class="container">
+  <div class="status-bar">
+    <span id="voice-status"><strong>Voice Assistant Ready:</strong> Tap "Listen to Instructions" on any card or tap "Voice Command" and say Lessons, Practice, Quiz, Dictionary, or Safety.</span>
+    <span class="progress-pill" id="score-pill">Quiz Score: 0 / 6</span>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="btn active" onclick="showTab('lessons')" id="tab-lessons">1. Step-by-Step Lessons (6)</button>
+    <button class="btn" onclick="showTab('practice')" id="tab-practice">2. Safe Simulators (2)</button>
+    <button class="btn" onclick="showTab('quiz')" id="tab-quiz">3. Safety Quiz (6 Qs)</button>
+    <button class="btn" onclick="showTab('dictionary')" id="tab-dictionary">4. Easy Tech Dictionary</button>
+    <button class="btn" onclick="showTab('safety')" id="tab-safety">5. Scam Alert &amp; SOS</button>
+  </div>
+
+  <div id="section-lessons" class="section active"></div>
+  <div id="section-practice" class="section"></div>
+  <div id="section-quiz" class="section"></div>
+  <div id="section-dictionary" class="section"></div>
+  <div id="section-safety" class="section"></div>
+</div>
+
+<footer>
+  <p id="footer-text">Digital Mitra — Empowering Senior Citizens with Safe, Independent Digital Skills</p>
+</footer>
+
+<script>
+const data = {
+  en: {
+    langCode: "en-IN",
+    title: "Digital Mitra (डिजिटल मित्र)",
+    subtitle: "Complete Interactive Smartphone, UPI Payment & Cyber Safety Companion for Seniors",
+    badge: "6 Full Lessons • 2 Interactive Simulators • 6-Question Quiz • Voice Audio & Commands",
+    textSize: "A+ Larger Text",
+    contrast: "High Contrast",
+    voiceCmd: "🎤 Voice Command",
+    stopAudio: "⏹ Stop Audio",
+    voiceReady: "Voice Assistant Ready: Tap 'Listen to Instructions' on any card or tap 'Voice Command' and say Lessons, Practice, Quiz, Dictionary, or Safety.",
+    tabs: {
+      lessons: "1. Step-by-Step Lessons (6)",
+      practice: "2. Safe Simulators (2)",
+      quiz: "3. Safety Quiz (6 Qs)",
+      dictionary: "4. Easy Tech Dictionary",
+      safety: "5. Scam Alert & SOS"
+    },
+    listenBtn: "🔊 Listen to Instructions",
+    lessons: [
+      {
+        tag: "Basics",
+        title: "Lesson 1: Making Phone Calls & WhatsApp Video Calls",
+        steps: [
+          "Tap the green Phone icon on your home screen to open your saved contacts.",
+          "Tap the name of your family member, then press the green Call button.",
+          "For a face-to-face video call, open WhatsApp, tap the person's name, and tap the Video Camera icon at the top right."
+        ],
+        tip: "Tip: Always tap the red button when your call ends so your phone battery stays saved."
+      },
+      {
+        tag: "Payments",
+        title: "Lesson 2: How to Pay Safely at Shops Using UPI QR Code",
+        steps: [
+          "Open your trusted UPI app (BHIM, Google Pay, PhonePe, or Paytm).",
+          "Tap the 'Scan any QR code' button on the home screen.",
+          "Hold your phone camera steady in front of the shopkeeper's QR code stand.",
+          "Verify the shopkeeper's registered name shown on screen, type the exact amount, and enter your secret 4 or 6 digit UPI PIN."
+        ],
+        tip: "Golden Rule: You ONLY enter your UPI PIN when YOU are paying money—never to receive money!"
+      },
+      {
+        tag: "Banking",
+        title: "Lesson 3: Checking Your Bank Balance Safely on UPI",
+        steps: [
+          "Open your UPI app and tap 'Check Bank Balance' near the bottom of the screen.",
+          "Select your bank account name.",
+          "Enter your secret UPI PIN and wait 3 seconds for your exact bank balance to appear."
+        ],
+        tip: "Tip: Check your balance in private so nobody standing behind you can see your PIN or balance."
+      },
+      {
+        tag: "Daily Health",
+        title: "Lesson 4: Ordering Medicines & Booking Doctor Appointments",
+        steps: [
+          "Open a trusted pharmacy app (like PharmEasy, Tata 1mg, or Apollo) or message your local chemist on WhatsApp.",
+          "Tap 'Upload Prescription' and take a clear photo of your doctor's paper prescription.",
+          "Confirm your home address and select Cash on Delivery or safe UPI payment."
+        ],
+        tip: "Tip: Keep a photo of your regular medicines saved in a separate WhatsApp message to yourself for easy reordering."
+      },
+      {
+        tag: "Transport",
+        title: "Lesson 5: Booking an Auto or Cab Safely (Ola / Uber)",
+        steps: [
+          "Open the Ola or Uber app and ensure your phone's Location (GPS) is turned ON.",
+          "Tap 'Where to?' and type the hospital, temple, or market name you want to visit.",
+          "Choose Auto or Mini Cab, tap 'Confirm Booking', and share the 4-digit ride OTP with the driver only after sitting inside."
+        ],
+        tip: "Tip: Always match the vehicle number plate on your phone screen before getting into the cab."
+      },
+      {
+        tag: "Comfort",
+        title: "Lesson 6: Making Screen Text Larger, Brighter & Louder",
+        steps: [
+          "Swipe down gently from the very top edge of your phone screen.",
+          "Slide the sun brightness bar to the right so letters look sharp and clear.",
+          "Open Settings > Display > Font Size and move the slider to 'Large' or 'Extra Large'."
+        ],
+        tip: "Tip: You can also tap 'A+ Larger Text' at the top of Digital Mitra anytime!"
+      }
+    ],
+    simulators: {
+      heading: "Interactive Risk-Free Practice Simulators (No Real Money Used)",
+      sub: "Practice both sending a shop payment and checking your bank balance with zero fear of mistakes.",
+      upiTitle: "Simulator A: Practice Shop UPI Payment",
+      upiShop: "Paying to: Ramesh Kirana & General Store (Verified Merchant)",
+      upiAmtLabel: "Enter Amount in Rupees (e.g. 150):",
+      upiPinLabel: "Enter 4-Digit Demo PIN (Type 1234):",
+      upiBtn: "Pay Safely Now",
+      upiSuccess: "Well done! You safely practiced paying ₹{amt} to Ramesh Kirana Store. Remember: always verify the name before typing your real PIN.",
+      upiError: "Please enter an amount greater than 0 and type demo PIN 1234.",
+      balTitle: "Simulator B: Practice Bank Balance Check",
+      balBank: "State Bank of India — Savings Account (•••• 4821)",
+      balPinLabel: "Enter 4-Digit Demo PIN (Type 1234):",
+      balBtn: "Check Demo Balance",
+      balSuccess: "Verified! Your Demo Bank Balance is ₹24,850.00. Notice how easy and safe that was!",
+      balError: "Please enter demo PIN 1234 to view your practice balance."
+    },
+    quizHeading: "Digital Safety & Smartphone Mastery Quiz (6 Questions)",
+    scoreLabel: "Quiz Score",
+    nextBtn: "Next Question ➔",
+    prevBtn: "⬅ Previous",
+    certTitle: "Certificate of Digital Confidence",
+    certBody: "Congratulations! You have practiced safe smartphone usage and scam protection on Digital Mitra.",
+    questions: [
+      {
+        q: "1. Someone calls claiming they sent ₹5,000 to you by mistake and asks you to enter your UPI PIN to receive it. What should you do?",
+        options: [
+          "Enter my UPI PIN immediately to get the money",
+          "Hang up immediately! You NEVER enter a PIN to receive money",
+          "Read my bank OTP to them"
+        ],
+        answer: 1,
+        explain: "Correct! A UPI PIN is ONLY needed when money leaves your account—never to receive money."
+      },
+      {
+        q: "2. At a grocery store, what must you check on your phone screen BEFORE typing your UPI PIN?",
+        options: [
+          "The shopkeeper's registered name and exact rupee amount",
+          "My phone's wallpaper",
+          "Nothing, just type the PIN fast"
+        ],
+        answer: 0,
+        explain: "Correct! Always verify the receiver's registered name and the exact amount first."
+      },
+      {
+        q: "3. You receive an SMS saying your electricity will be disconnected tonight unless you click a blue link. What is the safest action?",
+        options: [
+          "Click the link and enter my card details quickly",
+          "Call the unknown mobile number in the SMS",
+          "Ignore and delete the SMS—check your official electricity app or ask family"
+        ],
+        answer: 2,
+        explain: "Correct! Scammers create fake panic. Never click unknown links sent via SMS or WhatsApp."
+      },
+      {
+        q: "4. A caller says they are from your bank and asks for your 6-digit OTP to 'update your KYC'. What should you do?",
+        options: [
+          "Never share the OTP and disconnect the call immediately",
+          "Share the OTP politely",
+          "Send them a photo of my ATM card"
+        ],
+        answer: 0,
+        explain: "Correct! Real banks NEVER call asking for your OTP, PIN, or password."
+      },
+      {
+        q: "5. When booking an auto or cab on Ola/Uber, when should you tell the driver your 4-digit ride OTP?",
+        options: [
+          "Over the phone before the cab arrives",
+          "Only after verifying the vehicle number plate and sitting inside",
+          "Never tell the OTP"
+        ],
+        answer: 1,
+        explain: "Correct! Always check the vehicle number plate first, sit inside, and then share the ride OTP."
+      },
+      {
+        q: "6. If someone suspects online financial fraud in India, what is the official National Cyber Crime Helpline number?",
+        options: [
+          "1930",
+          "1000",
+          "9999"
+        ],
+        answer: 0,
+        explain: "Correct! Calling 1930 immediately helps freeze fraudulent bank transactions."
+      }
+    ],
+    dictHeading: "Easy Smartphone & Payment Dictionary",
+    dictSub: "Tap 'Listen to Instructions' to hear simple explanations of everyday phone words.",
+    dictTerms: [
+      { term: "UPI PIN", def: "Your secret 4 or 6 digit password used ONLY to send money or check balance. Never share it with anyone." },
+      { term: "OTP (One-Time Password)", def: "A temporary secret code sent via SMS to confirm it is really you. Never read it aloud to callers." },
+      { term: "QR Code", def: "The black-and-white square box at shops that you scan with your phone camera to pay without typing numbers." },
+      { term: "Wi-Fi & Mobile Data", def: "The internet connection that lets you make WhatsApp video calls and use payment apps." },
+      { term: "GPS / Location", def: "The setting that shows your map position so cabs or medicine deliveries reach your exact home." },
+      { term: "Spam / Scam Link", def: "Fake messages offering free gifts or warning of blocked accounts to steal your money." }
+    ],
+    safetyHeading: "Emergency Helpline & Golden Safety Rules",
+    sosTitle: "National Cyber Crime Helpline (India): Call 1930",
+    sosDesc: "If you ever share an OTP by mistake or lose money to a phone scam, call 1930 immediately and inform your bank.",
+    safetyRules: [
+      "Rule 1: Never share OTP, UPI PIN, ATM PIN, or CVV with anyone—even if they claim to be bank staff or police.",
+      "Rule 2: Never install screen-sharing apps (like AnyDesk or TeamViewer) when asked by a stranger on a call.",
+      "Rule 3: Pause & Verify—whenever someone creates fear or urgency on the phone, hang up and call a family member."
+    ],
+    footer: "Digital Mitra — Empowering Senior Citizens with Safe, Independent Digital Skills"
+  },
+  hi: {
+    langCode: "hi-IN",
+    title: "डिजिटल मित्र (Digital Mitra)",
+    subtitle: "वरिष्ठ नागरिकों के लिए स्मार्टफोन, UPI पेमेंट और साइबर सुरक्षा सीखने का संपूर्ण साथी",
+    badge: "6 संपूर्ण पाठ • 2 सुरक्षित अभ्यास सिम्युलेटर • 6 प्रश्नों की क्विज़ • हिंदी ऑडियो व वॉइस कमांड",
+    textSize: "A+ बड़े अक्षर",
+    contrast: "हाई कंट्रास्ट",
+    voiceCmd: "🎤 बोलकर आदेश दें",
+    stopAudio: "⏹ आवाज़ रोकें",
+    voiceReady: "आवाज़ सहायक तैयार है: किसी भी कार्ड पर 'निर्देश सुनें' दबाएं या 'बोलकर आदेश दें' दबाकर पाठ, अभ्यास या क्विज़ बोलें।",
+    tabs: {
+      lessons: "1. आसान पाठ (6)",
+      practice: "2. सुरक्षित अभ्यास (2)",
+      quiz: "3. सुरक्षा क्विज़ (6 प्रश्न)",
+      dictionary: "4. आसान शब्दकोश",
+      safety: "5. धोखाधड़ी से बचाव व SOS"
+    },
+    listenBtn: "🔊 निर्देश सुनें (ऑडियो)",
+    lessons: [
+      {
+        tag: "बुनियादी बातें",
+        title: "पाठ 1: फोन कॉल और व्हाट्सएप वीडियो कॉल करना",
+        steps: [
+          "अपनी होम स्क्रीन पर हरे रंग के फोन आइकन को दबाएं।",
+          "परिवार के सदस्य का नाम चुनें और हरा कॉल बटन दबाएं।",
+          "वीडियो कॉल के लिए व्हाट्सएप खोलें, नाम चुनें और ऊपर दाईं ओर वीडियो कैमरा आइकन दबाएं।"
+        ],
+        tip: "सुझाव: बात खत्म होने पर लाल बटन जरूर दबाएं ताकि बैटरी बची रहे।"
+      },
+      {
+        tag: "पेमेंट",
+        title: "पाठ 2: दुकान पर UPI QR कोड से सुरक्षित पेमेंट कैसे करें",
+        steps: [
+          "अपना भरोसेमंद UPI ऐप (BHIM, Google Pay, PhonePe या Paytm) खोलें।",
+          "होम स्क्रीन पर 'Scan any QR code' दबाएं।",
+          "दुकानदार के QR कोड के सामने फोन का कैमरा रखें।",
+          "स्क्रीन पर दुकानदार का नाम जांचें, सही राशि लिखें और अपना गुप्त UPI पिन डालें।"
+        ],
+        tip: "सुनहरा नियम: UPI पिन केवल पैसे भेजने के लिए होता है—पैसे प्राप्त करने के लिए कभी पिन नहीं डालते!"
+      },
+      {
+        tag: "बैंकिंग",
+        title: "पाठ 3: UPI ऐप से अपना बैंक बैलेंस सुरक्षित जांचना",
+        steps: [
+          "अपना UPI ऐप खोलें और नीचे 'Check Bank Balance' पर दबाएं।",
+          "अपने बैंक का नाम चुनें।",
+          "अपना गुप्त UPI पिन डालें और 3 सेकंड में स्क्रीन पर अपना बैलेंस देखें।"
+        ],
+        tip: "सुझाव: बैलेंस हमेशा अकेले में जांचें ताकि पीछे खड़ा कोई व्यक्ति आपका पिन न देख सके।"
+      },
+      {
+        tag: "स्वास्थ्य",
+        title: "पाठ 4: घर बैठे दवाइयां मंगवाना और डॉक्टर से समय लेना",
+        steps: [
+          "भरोसेमंद दवाई ऐप (जैसे PharmEasy, 1mg या Apollo) खोलें या अपने परिचित मेडिकल स्टोर को व्हाट्सएप करें।",
+          "'Upload Prescription' दबाएं और डॉक्टर के पर्चे की साफ फोटो खींचें।",
+          "अपना घर का पता जांचें और Cash on Delivery या UPI से भुगतान चुनें।"
+        ],
+        tip: "सुझाव: अपनी नियमित दवाइयों के पर्चे की फोटो व्हाट्सएप पर संभाल कर रखें।"
+      },
+      {
+        tag: "यात्रा",
+        title: "पाठ 5: सुरक्षित रूप से ऑटो या कैब बुक करना (Ola / Uber)",
+        steps: [
+          "Ola या Uber ऐप खोलें और सुनिश्चित करें कि फोन की Location (GPS) चालू है।",
+          "'Where to?' में अस्पताल, मंदिर या बाजार का नाम लिखें।",
+          "ऑटो या कैब चुनें, बुकिंग कन्फर्म करें और गाड़ी में बैठने के बाद ही ड्राइवर को 4 अंकों का OTP बताएं।"
+        ],
+        tip: "सुझाव: गाड़ी में बैठने से पहले फोन पर दिख रहे गाड़ी नंबर का मिलान जरूर करें।"
+      },
+      {
+        tag: "सुविधा",
+        title: "पाठ 6: स्क्रीन के अक्षर बड़े और चमकदार बनाना",
+        steps: [
+          "स्क्रीन के सबसे ऊपरी हिस्से से उंगली नीचे की ओर स्वाइप करें।",
+          "सूरज वाले निशान की पट्टी को दाईं ओर बढ़ाकर स्क्रीन की चमक बढ़ाएं।",
+          "Settings > Display > Font Size में जाकर अक्षरों को बड़ा चुनें।"
+        ],
+        tip: "सुझाव: आप ऊपर दिए 'A+ बड़े अक्षर' बटन से भी अक्षर बड़े कर सकते हैं!"
+      }
+    ],
+    simulators: {
+      heading: "बिना असली पैसे के सुरक्षित अभ्यास सिम्युलेटर",
+      sub: "बिना किसी डर के दुकान पर पेमेंट करने और बैंक बैलेंस जांचने का अभ्यास करें।",
+      upiTitle: "सिम्युलेटर A: दुकान पर UPI पेमेंट का अभ्यास",
+      upiShop: "भुगतान प्राप्तकर्ता: रमेश किराना स्टोर (सत्यापित)",
+      upiAmtLabel: "राशि लिखें (जैसे 150):",
+      upiPinLabel: "4-अंकों का डेमो पिन डालें (1234 लिखें):",
+      upiBtn: "अभी सुरक्षित भुगतान करें",
+      upiSuccess: "शाबाश! आपने रमेश किराना स्टोर को ₹{amt} भेजने का सुरक्षित अभ्यास पूरा किया। याद रखें: असली पिन डालने से पहले नाम जरूर जांचें।",
+      upiError: "कृपया सही राशि लिखें और डेमो पिन 1234 डालें।",
+      balTitle: "सिम्युलेटर B: बैंक बैलेंस जांचने का अभ्यास",
+      balBank: "भारतीय स्टेट बैंक — बचत खाता (•••• 4821)",
+      balPinLabel: "4-अंकों का डेमो पिन डालें (1234 लिखें):",
+      balBtn: "डेमो बैलेंस जांचें",
+      balSuccess: "सफल! आपका डेमो बैंक बैलेंस ₹24,850.00 है। देखा आपने यह कितना आसान और सुरक्षित है!",
+      balError: "कृपया बैलेंस देखने के लिए डेमो पिन 1234 डालें।"
+    },
+    quizHeading: "डिजिटल सुरक्षा प्रश्नोत्तरी (6 प्रश्न)",
+    scoreLabel: "आपका स्कोर",
+    nextBtn: "अगला प्रश्न ➔",
+    prevBtn: "⬅ पिछला",
+    certTitle: "डिजिटल आत्मविश्वास प्रमाणपत्र",
+    certBody: "बधाई हो! आपने डिजिटल मित्र पर सुरक्षित स्मार्टफोन उपयोग और साइबर सुरक्षा का अभ्यास पूरा कर लिया है।",
+    questions: [
+      {
+        q: "1. कोई फोन करके कहता है कि उसने गलती से आपको ₹5,000 भेजे हैं और पैसे लेने के लिए UPI पिन डालने को कहता है। आप क्या करेंगे?",
+        options: [
+          "तुरंत अपना UPI पिन डाल देंगे",
+          "तुरंत फोन काट देंगे! पैसे लेने के लिए कभी पिन नहीं डालते",
+          "उन्हें अपना बैंक OTP बता देंगे"
+        ],
+        answer: 1,
+        explain: "सही जवाब! UPI पिन केवल पैसे भेजने के लिए होता है, पैसे प्राप्त करने के लिए कभी नहीं।"
+      },
+      {
+        q: "2. किराना दुकान पर UPI पिन डालने से पहले स्क्रीन पर क्या जांचना जरूरी है?",
+        options: [
+          "दुकानदार का नाम और सही राशि",
+          "फोन का वॉलपेपर",
+          "कुछ नहीं, जल्दी पिन डालें"
+        ],
+        answer: 0,
+        explain: "सही जवाब! पिन डालने से पहले हमेशा प्राप्तकर्ता का नाम और राशि जांचें।"
+      },
+      {
+        q: "3. आपको SMS आता है कि आज रात बिजली कट जाएगी, तुरंत नीले लिंक पर क्लिक करें। सबसे सुरक्षित कदम क्या है?",
+        options: [
+          "लिंक पर क्लिक करके कार्ड की जानकारी भरें",
+          "SMS में दिए अनजान नंबर पर कॉल करें",
+          "मैसेज को अनदेखा करें और आधिकारिक ऐप या परिवार से जांच करें"
+        ],
+        answer: 2,
+        explain: "सही जवाब! ठग नकली डर पैदा करते हैं। अनजान लिंक पर कभी क्लिक न करें।"
+      },
+      {
+        q: "4. कोई खुद को बैंक अधिकारी बताकर KYC के लिए 6-अंकों का OTP मांगता है। आप क्या करेंगे?",
+        options: [
+          "कभी OTP न बताएं और तुरंत फोन काट दें",
+          "उन्हें OTP बता दें",
+          "ATM कार्ड की फोटो भेज दें"
+        ],
+        answer: 0,
+        explain: "सही जवाब! असली बैंक कभी भी फोन पर OTP या पिन नहीं मांगता।"
+      },
+      {
+        q: "5. Ola या Uber कैब बुक करने पर ड्राइवर को 4-अंकों का OTP कब बताना चाहिए?",
+        options: [
+          "कैब आने से पहले फोन पर",
+          "गाड़ी का नंबर मिलाने और गाड़ी में बैठने के बाद",
+          "कभी नहीं"
+        ],
+        answer: 1,
+        explain: "सही जवाब! पहले गाड़ी की नंबर प्लेट जांचें, अंदर बैठें और फिर OTP बताएं।"
+      },
+      {
+        q: "6. भारत में ऑनलाइन वित्तीय धोखाधड़ी होने पर राष्ट्रीय साइबर क्राइम हेल्पलाइन नंबर क्या है?",
+        options: [
+          "1930",
+          "1000",
+          "9999"
+        ],
+        answer: 0,
+        explain: "सही जवाब! तुरंत 1930 पर कॉल करने से धोखाधड़ी वाले पैसे रोके जा सकते हैं।"
+      }
+    ],
+    dictHeading: "आसान स्मार्टफोन और पेमेंट शब्दकोश",
+    dictSub: "रोज़मर्रा के तकनीकी शब्दों का सरल अर्थ सुनने के लिए 'निर्देश सुनें' दबाएं।",
+    dictTerms: [
+      { term: "UPI PIN", def: "आपका गुप्त 4 या 6 अंकों का पासवर्ड जो केवल पैसे भेजने या बैलेंस देखने के काम आता है।" },
+      { term: "OTP (वन-टाइम पासवर्ड)", def: "SMS पर आने वाला एक बार का गुप्त कोड। इसे फोन पर किसी को न बताएं।" },
+      { term: "QR Code", def: "दुकान पर लगा चौकोर डिज़ाइन जिसे कैमरे से स्कैन करके बिना नंबर लिखे पेमेंट होता है।" },
+      { term: "Wi-Fi और मोबाइल डेटा", def: "इंटरनेट सुविधा जिससे व्हाट्सएप वीडियो कॉल और पेमेंट ऐप चलते हैं।" },
+      { term: "GPS / Location", def: "आपका पता बताने वाली सेटिंग ताकि कैब या दवाई सही पते पर पहुंचे।" },
+      { term: "स्पैम / फर्जी लिंक", def: "मुफ्त इनाम या खाता बंद होने का डर दिखाने वाले नकली संदेश।" }
+    ],
+    safetyHeading: "आपातकालीन हेल्पलाइन और सुरक्षा के सुनहरे नियम",
+    sosTitle: "राष्ट्रीय साइबर क्राइम हेल्पलाइन (भारत): 1930 पर कॉल करें",
+    sosDesc: "यदि गलती से OTP साझा हो जाए या कोई धोखाधड़ी हो, तो तुरंत 1930 पर कॉल करें और अपने बैंक को सूचित करें।",
+    safetyRules: [
+      "नियम 1: अपना OTP, UPI पिन, ATM पिन या CVV किसी को भी न बताएं।",
+      "नियम 2: किसी अनजान कॉलर के कहने पर AnyDesk या TeamViewer जैसे स्क्रीन-शेयरिंग ऐप कभी डाउनलोड न करें।",
+      "नियम 3: रुकें और जांचें—यदि कोई फोन पर डराए या जल्दबाजी करे, तो फोन काटें और परिवार से बात करें।"
+    ],
+    footer: "डिजिटल मित्र — वरिष्ठ नागरिकों के सुरक्षित और आत्मनिर्भर डिजिटल जीवन के लिए"
+  },
+  mr: {
+    langCode: "mr-IN",
+    title: "डिजिटल मित्र (Digital Mitra)",
+    subtitle: "ज्येष्ठ नागरिकांसाठी स्मार्टफोन, UPI पेमेंट आणि सायबर सुरक्षा शिकण्याचा संपूर्ण साथीदार",
+    badge: "6 संपूर्ण धडे • 2 सुरक्षित सराव सिम्युलेटर • 6 प्रश्नांची प्रश्नमंजुषा • मराठी ऑडिओ व व्हॉइस कमांड",
+    textSize: "A+ मोठी अक्षरे",
+    contrast: "हाय कॉन्ट्रास्ट",
+    voiceCmd: "🎤 आवाजाने सूचना द्या",
+    stopAudio: "⏹ आवाज थांबवा",
+    voiceReady: "आवाज सहाय्यक तयार आहे: कोणत्याही कार्डवर 'माहिती ऐका' दाबा किंवा 'आवाजाने सूचना द्या' दाबून धडे, सराव किंवा प्रश्नमंजुषा बोला.",
+    tabs: {
+      lessons: "1. सोपे धडे (6)",
+      practice: "2. सुरक्षित सराव (2)",
+      quiz: "3. सुरक्षा प्रश्नमंजुषा (6)",
+      dictionary: "4. सोपा शब्दकोश",
+      safety: "5. फसवणूक बचाव व SOS"
+    },
+    listenBtn: "🔊 माहिती ऐका (ऑडिओ)",
+    lessons: [
+      {
+        tag: "मूलभूत माहिती",
+        title: "धडा 1: फोन कॉल आणि व्हॉट्सॲप व्हिडिओ कॉल करणे",
+        steps: [
+          "तुमच्या होम स्क्रीनवरील हिरव्या रंगाच्या फोन चिन्हावर दाबा.",
+          "कुटुंबातील सदस्याचे नाव निवडा आणि हिरवे कॉल बटण दाबा.",
+          "व्हिडिओ कॉलसाठी WhatsApp उघडा, नाव निवडा आणि वर उजव्या कोपऱ्यातील व्हिडिओ कॅमेरा चिन्हावर दाबा."
+        ],
+        tip: "टीप: बोलणे झाल्यावर लाल बटण नक्की दाबा म्हणजे बॅटरी टिकून राहते."
+      },
+      {
+        tag: "पेमेंट",
+        title: "धडा 2: दुकानात UPI QR कोडद्वारे सुरक्षित पेमेंट कसे करावे",
+        steps: [
+          "तुमचे विश्वासू UPI ॲप (BHIM, Google Pay, PhonePe किंवा Paytm) उघडा.",
+          "होम स्क्रीनवर 'Scan any QR code' दाबा.",
+          "दुकानदाराच्या QR कोडसमोर फोनचा कॅमेरा धरा.",
+          "स्क्रीनवर दुकानदाराचे नाव तपासा, योग्य रक्कम लिहा आणि तुमचा गुप्त UPI पिन टाका."
+        ],
+        tip: "महत्त्वाचा नियम: UPI पिन फक्त पैसे पाठवण्यासाठी असतो—पैसे मिळवण्यासाठी कधीही पिन टाकावा लागत नाही!"
+      },
+      {
+        tag: "बँकिंग",
+        title: "धडा 3: UPI ॲपवर बँक बॅलन्स सुरक्षित तपासणे",
+        steps: [
+          "तुमचे UPI ॲप उघडा आणि खाली 'Check Bank Balance' वर दाबा.",
+          "तुमच्या बँकेचे नाव निवडा.",
+          "तुमचा गुप्त UPI पिन टाका आणि 3 सेकंदात स्क्रीनवर शिल्लक रक्कम पहा."
+        ],
+        tip: "टीप: बॅलन्स नेहमी बाजूला उभे राहून तपासा जेणेकरून इतरांना तुमचा पिन दिसणार नाही."
+      },
+      {
+        tag: "आरोग्य",
+        title: "धडा 4: घरबसल्या औषधे मागवणे आणि डॉक्टरांची वेळ घेणे",
+        steps: [
+          "विश्वासू औषध ॲप (उदा. PharmEasy, 1mg किंवा Apollo) उघडा किंवा ओळखीच्या मेडिकलला व्हॉट्सॲप करा.",
+          "'Upload Prescription' दाबा आणि डॉक्टरांच्या चिठ्ठीचा स्पष्ट फोटो काढा.",
+          "तुमचा घरचा पत्ता तपासा आणि Cash on Delivery किंवा UPI निवडा."
+        ],
+        tip: "टीप: नियमित औषधांच्या चिठ्ठीचा फोटो व्हॉट्सॲपवर जतन करून ठेवा."
+      },
+      {
+        tag: "प्रवास",
+        title: "धडा 5: सुरक्षितपणे रिक्षा किंवा कॅब बुक करणे (Ola / Uber)",
+        steps: [
+          "Ola किंवा Uber ॲप उघडा आणि फोनचे Location (GPS) चालू असल्याची खात्री करा.",
+          "'Where to?' मध्ये रुग्णालय, मंदिर किंवा बाजाराचे नाव लिहा.",
+          "रिक्षा किंवा कॅब निवडा, बुकिंग कन्फर्म करा आणि गाडीत बसल्यानंतरच ड्रायव्हरला 4 अंकी OTP सांगा."
+        ],
+        tip: "टीप: गाडीत बसण्यापूर्वी फोनवरील गाडीचा नंबर आणि प्रत्यक्ष गाडीची नंबर प्लेट तपासून पहा."
+      },
+      {
+        tag: "सोय",
+        title: "धडा 6: स्क्रीनवरील अक्षरे मोठी आणि स्पष्ट करणे",
+        steps: [
+          "स्क्रीनच्या सर्वात वरच्या बाजूने बोट खाली सरकवा.",
+          "सूर्याच्या चिन्हाची रेषा उजवीकडे सरकवून स्क्रीनचा प्रकाश वाढवा.",
+          "Settings > Display > Font Size मध्ये जाऊन अक्षरे मोठी निवडा."
+        ],
+        tip: "टीप: तुम्ही वर दिलेले 'A+ मोठी अक्षरे' बटण देखील वापरू शकता!"
+      }
+    ],
+    simulators: {
+      heading: "खऱ्या पैशांशिवाय सुरक्षित सराव सिम्युलेटर",
+      sub: "कोणत्याही भीतीशिवाय दुकानात पेमेंट करण्याचा आणि बँक बॅलन्स तपासण्याचा सराव करा.",
+      upiTitle: "सिम्युलेटर A: दुकानात UPI पेमेंटचा सराव",
+      upiShop: "पैसे स्वीकारणारे: रमेश किराणा स्टोअर (प्रमाणित)",
+      upiAmtLabel: "रक्कम लिहा (उदा. 150):",
+      upiPinLabel: "4-अंकी डेमो पिन टाका (1234 लिहा):",
+      upiBtn: "आता सुरक्षित पेमेंट करा",
+      upiSuccess: "खूप छान! तुम्ही रमेश किराणा स्टोअरला ₹{amt} पाठवण्याचा सुरक्षित सराव पूर्ण केला. लक्षात ठेवा: खरा पिन टाकण्यापूर्वी नाव नक्की तपासा.",
+      upiError: "कृपया योग्य रक्कम लिहा आणि डेमो पिन 1234 टाका.",
+      balTitle: "सिम्युलेटर B: बँक बॅलन्स तपासण्याचा सराव",
+      balBank: "स्टेट बँक ऑफ इंडिया — बचत खाते (•••• 4821)",
+      balPinLabel: "4-अंकी डेमो पिन टाका (1234 लिहा):",
+      balBtn: "डेमो बॅलन्स तपासा",
+      balSuccess: "यशस्वी! तुमचा डेमो बँक बॅलन्स ₹24,850.00 आहे. पाहिले ना हे किती सोपे आणि सुरक्षित आहे!",
+      balError: "कृपया बॅलन्स पाहण्यासाठी डेमो पिन 1234 टाका."
+    },
+    quizHeading: "डिजिटल सुरक्षा प्रश्नमंजुषा (6 प्रश्न)",
+    scoreLabel: "तुमचे गुण",
+    nextBtn: "पुढील प्रश्न ➔",
+    prevBtn: "⬅ मागील",
+    certTitle: "डिजिटल आत्मविश्वास प्रमाणपत्र",
+    certBody: "अभिनंदन! तुम्ही डिजिटल मित्रवर सुरक्षित स्मार्टफोन वापर आणि सायबर सुरक्षेचा सराव पूर्ण केला आहे.",
+    questions: [
+      {
+        q: "1. कोणीतरी फोन करून सांगते की त्यांनी चुकून तुम्हाला ₹5,000 पाठवले आहेत आणि पैसे घेण्यासाठी UPI पिन टाकायला सांगते. तुम्ही काय कराल?",
+        options: [
+          "लगेच माझा UPI पिन टाकेन",
+          "लगेच फोन बंद करेन! पैसे घेण्यासाठी कधीही पिन टाकावा लागत नाही",
+          "त्यांना माझा बँक OTP सांगेन"
+        ],
+        answer: 1,
+        explain: "बरोबर उत्तर! UPI पिन फक्त पैसे पाठवण्यासाठी असतो, पैसे मिळवण्यासाठी कधीही नाही."
+      },
+      {
+        q: "2. किराणा दुकानात UPI पिन टाकण्यापूर्वी स्क्रीनवर काय तपासणे आवश्यक आहे?",
+        options: [
+          "दुकानदाराचे नाव आणि अचूक रक्कम",
+          "फोनचा वॉलपेपर",
+          "काहीही नाही, पटकन पिन टाकावा"
+        ],
+        answer: 0,
+        explain: "बरोबर उत्तर! पिन टाकण्यापूर्वी नेहमी पैसे घेणाऱ्याचे नाव आणि रक्कम तपासा."
+      },
+      {
+        q: "3. तुम्हाला SMS येतो की आज रात्री वीज कापली जाईल, लगेच निळ्या लिंकवर क्लिक करा. सर्वात सुरक्षित पाऊल कोणते?",
+        options: [
+          "लिंकवर क्लिक करून कार्डची माहिती भरावी",
+          "SMS मधील अनोळखी नंबरवर फोन करावा",
+          "मेसेजकडे दुर्लक्ष करावे आणि अधिकृत ॲप किंवा कुटुंबाशी तपासावे"
+        ],
+        answer: 2,
+        explain: "बरोबर उत्तर! फसवणूक करणारे खोटे भय निर्माण करतात. अनोळखी लिंकवर क्लिक करू नका."
+      },
+      {
+        q: "4. कोणीतरी बँक अधिकारी असल्याचे सांगून KYC साठी 6-अंकी OTP मागते. तुम्ही काय कराल?",
+        options: [
+          "कधीही OTP सांगू नका आणि लगेच फोन बंद करा",
+          "त्यांना OTP सांगा",
+          "ATM कार्डचा फोटो पाठवा"
+        ],
+        answer: 0,
+        explain: "बरोबर उत्तर! खरी बँक कधीही फोनवर OTP किंवा पिन मागत नाही."
+      },
+      {
+        q: "5. Ola किंवा Uber कॅब बुक केल्यावर ड्रायव्हरला 4-अंकी OTP कधी सांगावा?",
+        options: [
+          "कॅब येण्यापूर्वी फोनवर",
+          "गाडीचा नंबर तपासल्यानंतर आणि गाडीत बसल्यानंतर",
+          "कधीही नाही"
+        ],
+        answer: 1,
+        explain: "बरोबर उत्तर! आधी गाडीची नंबर प्लेट तपासा, आत बसा आणि मगच OTP सांगा."
+      },
+      {
+        q: "6. भारतात ऑनलाइन आर्थिक फसवणूक झाल्यास राष्ट्रीय सायबर क्राईम हेल्पलाइन नंबर कोणता आहे?",
+        options: [
+          "1930",
+          "1000",
+          "9999"
+        ],
+        answer: 0,
+        explain: "बरोबर उत्तर! लगेच 1930 वर कॉल केल्यास फसवणुकीचे पैसे थांबवता येतात."
+      }
+    ],
+    dictHeading: "सोपा स्मार्टफोन आणि पेमेंट शब्दकोश",
+    dictSub: "रोजच्या तांत्रिक शब्दांचा सोपा अर्थ ऐकण्यासाठी 'माहिती ऐका' दाबा.",
+    dictTerms: [
+      { term: "UPI PIN", def: "तुमचा गुप्त 4 किंवा 6 अंकी पासवर्ड जो फक्त पैसे पाठवण्यासाठी किंवा बॅलन्स पाहण्यासाठी वापरतात." },
+      { term: "OTP (वन-टाइम पासवर्ड)", def: "SMS द्वारे येणारा एक वेळचा गुप्त कोड. तो फोनवर कोणालाही सांगू नका." },
+      { term: "QR Code", def: "दुकानात असलेला चौकोनी कोड जो कॅमेऱ्याने स्कॅन करून नंबर न टाकता पेमेंट होते." },
+      { term: "Wi-Fi आणि मोबाइल डेटा", def: "इंटरनेट सुविधा ज्यामुळे व्हॉट्सॲप व्हिडिओ कॉल आणि पेमेंट ॲप चालतात." },
+      { term: "GPS / Location", def: "तुमचा पत्ता दाखवणारी सेटिंग ज्यामुळे कॅब किंवा औषधे अचूक घरी पोहोचतात." },
+      { term: "स्पॅम / बनावट लिंक", def: "मोफत बक्षीस किंवा खाते बंद होण्याची भीती दाखवणारे खोटे संदेश." }
+    ],
+    safetyHeading: "आपत्कालीन हेल्पलाइन आणि सुरक्षेचे महत्त्वाचे नियम",
+    sosTitle: "राष्ट्रीय सायबर क्राईम हेल्पलाइन (भारत): 1930 वर कॉल करा",
+    sosDesc: "चुकून OTP सांगितला गेल्यास किंवा फसवणूक झाल्यास लगेच 1930 वर कॉल करा आणि बँकेला कळवा.",
+    safetyRules: [
+      "नियम 1: तुमचा OTP, UPI पिन, ATM पिन किंवा CVV कोणालाही सांगू नका.",
+      "नियम 2: अनोळखी व्यक्तीच्या सांगण्यावरून AnyDesk किंवा TeamViewer सारखे स्क्रीन-शेअरिंग ॲप कधीही डाउनलोड करू नका.",
+      "नियम 3: थांबा आणि तपासा—कोणीही फोनवर घाबरवण्याचा प्रयत्न केल्यास फोन बंद करा आणि कुटुंबाशी बोला."
+    ],
+    footer: "डिजिटल मित्र — ज्येष्ठ नागरिकांसाठी सुरक्षित आणि आत्मनिर्भर डिजिटल जीवन"
+  }
+};
+
+let currentLang = "en";
+let currentQuizIdx = 0;
+let answeredSet = new Set();
+let score = 0;
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("Audio speech is not supported in this browser.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = data[currentLang].langCode;
+  utterance.rate = 0.88;
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+let activeRecognition = null;
+let voiceListening = false;
+
+function setVoiceStatus(html) {
+  document.getElementById("voice-status").innerHTML = html;
+}
+
+function matchVoiceCommand(cmd) {
+  const has = words => words.some(w => cmd.includes(w));
+  // "read" is checked first so "read this page" is not mistaken for another tab
+  if (has(["read", "listen", "सुनो", "सुनाओ", "पढ़", "पढ", "ऐका", "वाचा", "sunao", "padho", "vacha", "aika"])) return "read";
+  if (has(["lesson", "पाठ", "धडा", "सबक", "path", "dhada", "paath"])) return "lessons";
+  if (has(["practice", "practise", "simulator", "अभ्यास", "सराव", "abhyas", "sarav"])) return "practice";
+  if (has(["quiz", "test", "प्रश्न", "क्विज़", "क्विझ", "prashn", "prashna"])) return "quiz";
+  if (has(["dict", "word", "meaning", "शब्द", "डिक्शनरी", "shabd"])) return "dictionary";
+  if (has(["safety", "safe", "help", "sos", "बचाव", "सुरक्षा", "suraksha", "bachav"])) return "safety";
+  return null;
+}
+
+function startVoiceCommand() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    alert("Voice commands need Google Chrome or Microsoft Edge (not Firefox).");
+    return;
+  }
+
+  // Second tap while listening = stop (prevents InvalidStateError from double starts)
+  if (voiceListening && activeRecognition) {
+    activeRecognition.stop();
+    return;
+  }
+
+  // Microphone and speech recognition need a secure page (https or localhost)
+  if (!window.isSecureContext) {
+    setVoiceStatus("<strong>Microphone blocked:</strong> open this page using https:// or http://localhost, not by double-clicking the file.");
+    return;
+  }
+
+  // Don't let the app's own audio get picked up by the microphone
+  stopSpeech();
+
+  const recognition = new SpeechRecognition();
+  activeRecognition = recognition;
+  recognition.lang = data[currentLang].langCode;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 3;
+  recognition.continuous = false;
+
+  let gotResult = false;
+  let failed = false;
+
+  recognition.onstart = function() {
+    voiceListening = true;
+    const btn = document.getElementById("btn-voice-cmd");
+    btn.classList.add("active");
+    setVoiceStatus("<strong>Listening...</strong> Speak now (Lessons, Practice, Quiz, Dictionary, Safety, or Read).");
+  };
+
+  recognition.onresult = function(event) {
+    gotResult = true;
+    const alts = Array.from(event.results[0]).map(a => a.transcript.toLowerCase().trim());
+    let target = null;
+    for (const heard of alts) {          // try every alternative the browser offers
+      target = matchVoiceCommand(heard);
+      if (target) break;
+    }
+    const status = document.getElementById("voice-status");
+    status.textContent = "";
+    const b = document.createElement("strong");
+    b.textContent = "Heard: ";
+    status.appendChild(b);
+    status.appendChild(document.createTextNode(alts[0]));
+
+    if (target === "read") {
+      const active = document.querySelector(".section.active");
+      if (active) speakText(active.innerText);
+    } else if (target) {
+      showTab(target);
+    } else {
+      status.appendChild(document.createTextNode(" — not recognised. Try: Lessons, Practice, Quiz, Dictionary, Safety, or Read."));
+    }
+  };
+
+  recognition.onerror = function(event) {
+    failed = true;
+    const msgs = {
+      "not-allowed": "Microphone permission is blocked. Click the lock icon in the address bar, allow Microphone, then try again.",
+      "service-not-allowed": "Speech service is blocked in this browser. Use Chrome or Edge over https.",
+      "no-speech": "I didn't hear anything. Tap the button and speak right away.",
+      "audio-capture": "No microphone found. Please connect or enable a microphone.",
+      "network": "Speech recognition needs an internet connection. Please check your network.",
+      "language-not-supported": "This language is not supported for voice here. Switch to English and try again.",
+      "aborted": ""
+    };
+    const m = msgs[event.error];
+    if (m !== "") setVoiceStatus("<strong>Voice error:</strong> " + (m || event.error));
+  };
+
+  recognition.onend = function() {
+    voiceListening = false;
+    activeRecognition = null;
+    document.getElementById("btn-voice-cmd").classList.remove("active");
+    if (!gotResult && !failed) {
+      setVoiceStatus("<strong>Stopped.</strong> Tap Voice Command and speak again.");
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch (e) {
+    voiceListening = false;
+    setVoiceStatus("<strong>Could not start the microphone.</strong> Please try again.");
+  }
+}
+
+function setLanguage(lang) {
+  stopSpeech();
+  currentLang = lang;
+  document.getElementById("lang-en").classList.toggle("active", lang === "en");
+  document.getElementById("lang-hi").classList.toggle("active", lang === "hi");
+  document.getElementById("lang-mr").classList.toggle("active", lang === "mr");
+  renderAll();
+}
+
+function toggleTextSize() {
+  document.body.classList.toggle("large-text");
+}
+
+function toggleContrast() {
+  document.body.classList.toggle("high-contrast");
+}
+
+function showTab(tabName) {
+  stopSpeech();
+  const tabs = ["lessons", "practice", "quiz", "dictionary", "safety"];
+  tabs.forEach(t => {
+    document.getElementById("section-" + t).classList.toggle("active", t === tabName);
+    document.getElementById("tab-" + t).classList.toggle("active", t === tabName);
+  });
+}
+
+function runUpiSim() {
+  const s = data[currentLang].simulators;
+  const amt = document.getElementById("sim-amt").value.trim();
+  const pin = document.getElementById("sim-pin").value.trim();
+  const fb = document.getElementById("sim-upi-fb");
+  if (!amt || Number(amt) <= 0 || pin !== "1234") {
+    fb.className = "feedback wrong";
+    fb.innerText = s.upiError;
+    speakText(s.upiError);
+    return;
+  }
+  const msg = s.upiSuccess.replace("{amt}", amt);
+  fb.className = "feedback correct";
+  fb.innerText = msg;
+  speakText(msg);
+}
+
+function runBalSim() {
+  const s = data[currentLang].simulators;
+  const pin = document.getElementById("sim-bal-pin").value.trim();
+  const fb = document.getElementById("sim-bal-fb");
+  if (pin !== "1234") {
+    fb.className = "feedback wrong";
+    fb.innerText = s.balError;
+    speakText(s.balError);
+    return;
+  }
+  fb.className = "feedback correct";
+  fb.innerText = s.balSuccess;
+  speakText(s.balSuccess);
+}
+
+function checkQuiz(optIdx) {
+  const t = data[currentLang];
+  const qObj = t.questions[currentQuizIdx];
+  const fb = document.getElementById("quiz-fb");
+  if (optIdx === qObj.answer) {
+    if (!answeredSet.has(currentQuizIdx)) {
+      answeredSet.add(currentQuizIdx);
+      score++;
+      document.getElementById("score-pill").innerText = `${t.scoreLabel}: ${score} / ${t.questions.length}`;
+    }
+    fb.className = "feedback correct";
+    fb.innerText = qObj.explain;
+    speakText(qObj.explain);
+  } else {
+    fb.className = "feedback wrong";
+    fb.innerText = "❌ " + qObj.explain;
+    speakText(qObj.explain);
+  }
+}
+
+function changeQuiz(delta) {
+  const len = data[currentLang].questions.length;
+  currentQuizIdx = (currentQuizIdx + delta + len) % len;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const t = data[currentLang];
+  const qObj = t.questions[currentQuizIdx];
+  let html = `<div class="card">
+    <div class="card-header">
+      <h2>${t.quizHeading}</h2>
+      <span class="tag">${t.scoreLabel}: ${score} / ${t.questions.length}</span>
+    </div>
+    <p style="font-weight:700; margin-bottom:14px;">${qObj.q}</p>`;
+  qObj.options.forEach((opt, i) => {
+    html += `<button class="quiz-option" onclick="checkQuiz(${i})">${i + 1}. ${opt}</button>`;
+  });
+  html += `<div id="quiz-fb"></div>
+    <div style="display:flex; gap:10px; margin-top:16px;">
+      <button class="btn" style="flex:1;" onclick="changeQuiz(-1)">${t.prevBtn}</button>
+      <button class="btn active" style="flex:1;" onclick="changeQuiz(1)">${t.nextBtn}</button>
+    </div>
+    <button class="btn btn-speak" onclick='speakText(${JSON.stringify(qObj.q + ". " + qObj.options.join(". "))})'>${t.listenBtn}</button>
+  </div>`;
+  if (score === t.questions.length) {
+    html += `<div class="cert-box">
+      <h2 style="color:var(--primary); margin-bottom:8px;">🏆 ${t.certTitle}</h2>
+      <p>${t.certBody}</p>
+    </div>`;
+  }
+  document.getElementById("section-quiz").innerHTML = html;
+}
+
+function renderAll() {
+  const t = data[currentLang];
+  document.getElementById("app-title").innerText = t.title;
+  document.getElementById("app-subtitle").innerText = t.subtitle;
+  document.getElementById("app-badge").innerText = t.badge;
+  document.getElementById("btn-text-size").innerText = t.textSize;
+  document.getElementById("btn-contrast").innerText = t.contrast;
+  document.getElementById("btn-voice-cmd").innerText = t.voiceCmd;
+  document.getElementById("btn-stop-audio").innerText = t.stopAudio;
+  document.getElementById("voice-status").innerText = t.voiceReady;
+  document.getElementById("score-pill").innerText = `${t.scoreLabel}: ${score} / ${t.questions.length}`;
+
+  document.getElementById("tab-lessons").innerText = t.tabs.lessons;
+  document.getElementById("tab-practice").innerText = t.tabs.practice;
+  document.getElementById("tab-quiz").innerText = t.tabs.quiz;
+  document.getElementById("tab-dictionary").innerText = t.tabs.dictionary;
+  document.getElementById("tab-safety").innerText = t.tabs.safety;
+
+  let lessonsHtml = "";
+  t.lessons.forEach(l => {
+    const narration = `${l.title}. ${l.steps.join(" ")} ${l.tip}`;
+    lessonsHtml += `<div class="card">
+      <div class="card-header">
+        <h2>${l.title}</h2>
+        <span class="tag">${l.tag}</span>
+      </div>
+      <ol class="step-list">${l.steps.map(st => `<li>${st}</li>`).join("")}</ol>
+      <div class="pro-tip">${l.tip}</div>
+      <button class="btn btn-speak" onclick='speakText(${JSON.stringify(narration)})'>${t.listenBtn}</button>
+    </div>`;
+  });
+  document.getElementById("section-lessons").innerHTML = lessonsHtml;
+
+  const s = t.simulators;
+  document.getElementById("section-practice").innerHTML = `
+    <div class="card">
+      <h2>${s.heading}</h2>
+      <p>${s.sub}</p>
+    </div>
+    <div class="card">
+      <h2>${s.upiTitle}</h2>
+      <div class="sim-box">
+        <p style="font-weight:700; margin-bottom:10px;">${s.upiShop}</p>
+        <label>${s.upiAmtLabel}</label>
+        <input type="number" id="sim-amt" class="sim-input" placeholder="150">
+        <label>${s.upiPinLabel}</label>
+        <input type="password" id="sim-pin" maxlength="4" class="sim-input" placeholder="1234">
+        <button class="btn active" style="width:100%;" onclick="runUpiSim()">${s.upiBtn}</button>
+        <div id="sim-upi-fb"></div>
+      </div>
+      <button class="btn btn-speak" onclick='speakText(${JSON.stringify(s.upiTitle + ". " + s.upiAmtLabel + " " + s.upiPinLabel)})'>${t.listenBtn}</button>
+    </div>
+    <div class="card">
+      <h2>${s.balTitle}</h2>
+      <div class="sim-box">
+        <p style="font-weight:700; margin-bottom:10px;">${s.balBank}</p>
+        <label>${s.balPinLabel}</label>
+        <input type="password" id="sim-bal-pin" maxlength="4" class="sim-input" placeholder="1234">
+        <button class="btn active" style="width:100%;" onclick="runBalSim()">${s.balBtn}</button>
+        <div id="sim-bal-fb"></div>
+      </div>
+      <button class="btn btn-speak" onclick='speakText(${JSON.stringify(s.balTitle + ". " + s.balPinLabel)})'>${t.listenBtn}</button>
+    </div>`;
+
+  renderQuiz();
+
+  let dictHtml = `<div class="card">
+    <h2>${t.dictHeading}</h2>
+    <p>${t.dictSub}</p>
+    <div class="dict-grid">`;
+  t.dictTerms.forEach(item => {
+    dictHtml += `<div class="dict-item">
+      <h3 style="color:var(--primary); margin-bottom:6px;">${item.term}</h3>
+      <p>${item.def}</p>
+      <button class="btn btn-speak" onclick='speakText(${JSON.stringify(item.term + ". " + item.def)})'>${t.listenBtn}</button>
+    </div>`;
+  });
+  dictHtml += `</div></div>`;
+  document.getElementById("section-dictionary").innerHTML = dictHtml;
+
+  const safetyAudio = `${t.sosTitle}. ${t.sosDesc}. ${t.safetyRules.join(" ")}`;
+  document.getElementById("section-safety").innerHTML = `
+    <div class="card sos-card">
+      <h2 style="color:#b71c1c;">🚨 ${t.sosTitle}</h2>
+      <p style="font-weight:700; margin-top:8px;">${t.sosDesc}</p>
+    </div>
+    <div class="card">
+      <h2>${t.safetyHeading}</h2>
+      ${t.safetyRules.map(r => `<div class="safety-alert">${r}</div>`).join("")}
+      <button class="btn btn-speak" onclick='speakText(${JSON.stringify(safetyAudio)})'>${t.listenBtn}</button>
+    </div>`;
+
+  document.getElementById("footer-text").innerText = t.footer;
+}
+
+renderAll();
+</script>
+</body>
+</html>
